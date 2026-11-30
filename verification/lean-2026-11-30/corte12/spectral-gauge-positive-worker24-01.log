@@ -1,0 +1,5 @@
+CampaignII/SpectralGaugePositive.lean:8:5: warning: unused variable `hab`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'CampaignII.spectral_gauge_positive_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_positive_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_zero_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

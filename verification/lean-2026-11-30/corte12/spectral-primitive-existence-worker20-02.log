@@ -1,0 +1,4 @@
+'CampaignII.spectral_clipped_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_clipped_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_primitive_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_uniform_continuous_integral_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

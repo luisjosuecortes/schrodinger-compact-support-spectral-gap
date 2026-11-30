@@ -1,0 +1,7 @@
+CampaignII/SpectralGaugeGluing.lean:22:43: warning: unused variable `hab`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'CampaignII.SpectralGaugeSolutionOn.toFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.SpectralGaugeSolutionOn.ofFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_match_modified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_join_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_join_right' depends on axioms: [propext, Classical.choice, Quot.sound]

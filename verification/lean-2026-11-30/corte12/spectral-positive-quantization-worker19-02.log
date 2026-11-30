@@ -1,0 +1,6 @@
+CampaignII/SpectralPositiveQuantization.lean:49:16: warning: unused variable `hM`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'CampaignII.spectral_impedance_argument_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_quantization_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_quantization_unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_quantization_two_roots' depends on axioms: [propext, Classical.choice, Quot.sound]

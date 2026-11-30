@@ -1,0 +1,4 @@
+CampaignII/SpectralCharacteristicPhase.lean:39:19: warning: unused variable `hsα`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'CampaignII.spectral_arctan_inj_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_characteristic_phase_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

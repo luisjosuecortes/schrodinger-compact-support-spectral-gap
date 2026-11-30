@@ -1,0 +1,5 @@
+'CampaignII.spectral_mixed_ftc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_slope_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_energy' depends on axioms: [propext, Classical.choice, Quot.sound]

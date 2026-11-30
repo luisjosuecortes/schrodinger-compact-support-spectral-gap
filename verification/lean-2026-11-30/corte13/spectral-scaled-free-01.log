@@ -1,0 +1,6 @@
+Try this: ring_nf
+CampaignII/SpectralScaledFree.lean:42:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'CampaignII.spectral_oscillator_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_increment_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_scaled_free_basis' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'CampaignII.spectral_picard_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_linear_short_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_linear_global_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

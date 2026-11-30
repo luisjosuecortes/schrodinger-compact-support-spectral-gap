@@ -1,0 +1,7 @@
+CampaignII/SpectralImpedanceStability.lean:10:31: warning: unused variable `hC`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+CampaignII/SpectralImpedanceStability.lean:11:5: warning: unused variable `hK`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'CampaignII.spectral_impedance_branch_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_impedance_branch_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_impedance_family' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+CampaignII/SpectralZeroEnergyPositive.lean:11:5: warning: unused variable `hab`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'CampaignII.spectral_positive_column_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_positive_column_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_zero_energy_transfer_positive' depends on axioms: [propext, Classical.choice, Quot.sound]

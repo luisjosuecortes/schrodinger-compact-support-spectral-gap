@@ -1,0 +1,5 @@
+'CampaignII.spectral_gauge_basis_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectralGaugeFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_basis_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_normalized_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_basis_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

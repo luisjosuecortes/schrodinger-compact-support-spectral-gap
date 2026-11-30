@@ -1,0 +1,20 @@
+'CampaignII.spectral_gauge_positive_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+CampaignII.spectral_gauge_positive_band (Q : ℝ → ℝ) (a b M : ℝ) (hab : a < b) (hM : 0 ≤ M)
+  (hQ : CampaignII.SpectralPrimitiveLipschitz Q a b M) (hm : CampaignII.SpectralPrimitiveMonotone Q a b)
+  (hqpos : Q a < Q b) :
+  let T := CampaignII.spectralGaugeFamily Q a b M ⋯ hM hQ;
+  let A := fun E => (T E).left.value b;
+  let B := fun E => (T E).right.value b;
+  let C := fun E => (T E).left.slope b;
+  let D := fun E => (T E).right.slope b;
+  ∃ e0 H c J,
+    0 < e0 ∧
+      0 < H ∧
+        0 < c ∧
+          0 ≤ J ∧
+            (∀ (E : ℝ), 0 ≤ E → E ≤ e0 → 0 < B E ∧ c ≤ C E ∧ C E ≤ H ∧ 0 < A E + D E) ∧
+              (∀ (E : ℝ), 0 ≤ E → E ≤ e0 → |A E| ≤ H ∧ |D E| ≤ H) ∧
+                (∀ (E : ℝ), 0 ≤ E → E ≤ e0 → A E * D E - B E * C E = 1) ∧
+                  ∀ (E F : ℝ),
+                    0 ≤ E →
+                      E ≤ F → F ≤ e0 → |A F - A E| ≤ J * (F - E) ∧ |C F - C E| ≤ J * (F - E) ∧ |D F - D E| ≤ J * (F - E)

@@ -1,0 +1,2 @@
+'CampaignII.spectral_solution_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_fundamental_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

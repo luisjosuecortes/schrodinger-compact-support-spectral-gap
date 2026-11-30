@@ -1,0 +1,18 @@
+CampaignII/SpectralNodalWronskianTest.lean:89:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+CampaignII/SpectralNodalWronskianTest.lean:89:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+CampaignII/SpectralNodalWronskianTest.lean:89:100: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'CampaignII.spectral_increment_constant_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_nodal_test_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_nodal_test985_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_nodal_test985_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_nodal_test985_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_nodal_strict_985' depends on axioms: [propext, Classical.choice, Quot.sound]
+CampaignII.spectral_nodal_strict_985 (u p q : ℝ → ℝ) (a b w B x₀ : ℝ) (hab : a < b) (hB : 0 ≤ B)
+  (hu : CampaignII.SpectralUniformIncrement u p a b)
+  (hp : CampaignII.SpectralUniformIncrement p (fun x => q x * u x) a b)
+  (hbd : ∀ (x : ℝ), a ≤ x → x ≤ b → |u x| ≤ B ∧ |p x| ≤ B ∧ |q x * u x| ≤ B)
+  (hsign : ∀ (x : ℝ), a ≤ x → x ≤ b → 0 ≤ u x) (hq : ∀ (x : ℝ), a ≤ x → x ≤ b → -w ^ 2 ≤ q x) (ha : u a = 0)
+  (hb : u b = 0) (hx₀ : a ≤ x₀) (hx₁ : x₀ ≤ b) (hpos : 0 < u x₀) : 197 / 20 < w ^ 2 * (b - a) ^ 2

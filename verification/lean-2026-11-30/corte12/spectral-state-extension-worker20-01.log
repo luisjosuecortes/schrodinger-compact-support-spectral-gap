@@ -1,0 +1,3 @@
+'CampaignII.spectral_state_pair_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_state_pair_global_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_linear_global_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]

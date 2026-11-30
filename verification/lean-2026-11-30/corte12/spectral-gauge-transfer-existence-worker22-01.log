@@ -1,0 +1,13 @@
+'CampaignII.spectral_gauge_fundamental_record_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_dirichlet_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_dirichlet_iff_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_global_gauge_dirichlet_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+CampaignII.spectral_global_gauge_dirichlet_lipschitz (E d a b M : ℝ) (Q : ℝ → ℝ) (hd : 0 ≤ d) (hab : a ≤ b)
+  (hlen : a - d < b + d) (hM : 0 ≤ M) (hQ : CampaignII.SpectralPrimitiveLipschitz Q (a - d) (b + d) M)
+  (hL : ∀ (x : ℝ), a - d ≤ x → x ≤ a → Q x = Q a) (hR : ∀ (x : ℝ), b ≤ x → x ≤ b + d → Q x = Q b) :
+  let F := CampaignII.spectralFreeBasis E 0 d hd;
+  let T := CampaignII.spectralGaugeBasis Q a b E M hab hM ⋯;
+  CampaignII.SpectralGaugeDirichletNontrivial E d a b Q ↔
+    T.right.value b * F.left.value d ^ 2 + T.left.slope b * F.right.value d ^ 2 +
+        (T.left.value b + T.right.slope b) * F.right.value d * F.left.value d =
+      0

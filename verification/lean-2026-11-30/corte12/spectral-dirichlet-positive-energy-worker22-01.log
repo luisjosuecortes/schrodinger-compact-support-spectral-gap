@@ -1,0 +1,19 @@
+'CampaignII.spectral_kinetic_primitive_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_dirichlet_weighted_energy_strict_auto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_mixed_riemann_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_dirichlet_zero_of_kinetic_nonpositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_dirichlet_nonpositive_energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_dirichlet_positive_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_dirichlet_nonpositive_energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_dirichlet_positive_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+CampaignII.spectral_dirichlet_positive_energy (u p V : ℝ → ℝ) (a b E B x₀ : ℝ) (hab : a < b) (hB : 0 ≤ B)
+  (hu : CampaignII.SpectralUniformIncrement u p a b)
+  (hp : CampaignII.SpectralUniformIncrement p (fun x => (V x - E) * u x) a b)
+  (hbd : ∀ (x : ℝ), a ≤ x → x ≤ b → |u x| ≤ B ∧ |p x| ≤ B ∧ |(V x - E) * u x| ≤ B)
+  (hV : ∀ (x : ℝ), a ≤ x → x ≤ b → 0 ≤ V x) (ha : u a = 0) (hb : u b = 0) (hx₀ : a ≤ x₀) (hx₁ : x₀ ≤ b)
+  (hnz : u x₀ ≠ 0) : 0 < E
+CampaignII.spectral_gauge_dirichlet_positive_energy (u p z Q : ℝ → ℝ) (a b E B x₀ : ℝ) (hab : a < b) (hB : 1 ≤ B)
+  (h : CampaignII.SpectralGaugeEquations u p z Q a b E) (hQ : CampaignII.SpectralPrimitiveLipschitz Q a b B)
+  (hm : CampaignII.SpectralPrimitiveMonotone Q a b)
+  (hbd : ∀ (x : ℝ), a ≤ x → x ≤ b → |u x| ≤ B ∧ |p x| ≤ B ∧ |z x| ≤ B ∧ |Q x| ≤ B ∧ |-Q x * p x - E * u x| ≤ B)
+  (ha : u a = 0) (hb : u b = 0) (hx₀ : a ≤ x₀) (hx₁ : x₀ ≤ b) (hnz : u x₀ ≠ 0) : 0 < E

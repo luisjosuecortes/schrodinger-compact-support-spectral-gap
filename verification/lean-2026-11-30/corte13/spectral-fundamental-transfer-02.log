@@ -1,0 +1,5 @@
+'CampaignII.spectral_fundamental_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_fundamental_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_fundamental_realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_free_fundamental_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_piecewise_dirichlet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

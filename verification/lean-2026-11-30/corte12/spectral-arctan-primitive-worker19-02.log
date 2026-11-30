@@ -1,0 +1,4 @@
+'CampaignII.spectral_arctan_derivative_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_arctan_on_unit_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_arctan_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_arctan_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]

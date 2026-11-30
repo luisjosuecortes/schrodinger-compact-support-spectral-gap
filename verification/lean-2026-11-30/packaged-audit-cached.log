@@ -1,0 +1,59 @@
+CampaignII.SpectralPhysicalIntegralEquations (u p Q : ℝ → ℝ) (a b E : ℝ) : Prop
+CampaignII.SpectralPhysicalDirichlet (E d a b : ℝ) (Q : ℝ → ℝ) : Prop
+CampaignII.spectral_physical_cubic_gap (Q : ℝ → ℝ) (a b M : ℝ) (hab : a < b) (hM : 0 ≤ M)
+  (hQ : ∀ (x y : ℝ), x ≤ y → |Q y - Q x| ≤ M * (y - x)) (hm : ∀ (x y : ℝ), x ≤ y → Q x ≤ Q y) (hqpos : Q a < Q b)
+  (hL : ∀ x ≤ a, Q x = Q a) (hR : ∀ x ≥ b, Q x = Q b) :
+  let T := CampaignII.spectralGaugeFamily Q a b M ⋯ hM ⋯;
+  ∃ c s β d₀ K R,
+    c 0 = 1 ∧
+      s 0 = 0 ∧
+        CampaignII.SpectralUniformIncrement c (fun x => -s x) 0 8 ∧
+          CampaignII.SpectralUniformIncrement s c 0 8 ∧
+            2 ≤ β ∧
+              β ≤ 6 ∧
+                s β = 0 ∧
+                  (∀ (x : ℝ), 0 < x → x < β → 0 < s x) ∧
+                    0 < d₀ ∧
+                      0 < K ∧
+                        0 ≤ R ∧
+                          0 < (T 0).left.slope b ∧
+                            K =
+                                16 * β ^ 2 *
+                                    CampaignII.spectralDiscriminantRoot ((T 0).left.value b) ((T 0).right.slope b) /
+                                  (T 0).left.slope b ∧
+                              ∀ (d : ℝ),
+                                d₀ ≤ d →
+                                  ∃ E₀ E₁,
+                                    0 < E₀ ∧
+                                      E₀ < E₁ ∧
+                                        E₁ < (β / d) ^ 2 ∧
+                                          CampaignII.SpectralPhysicalDirichlet E₀ d a b Q ∧
+                                            CampaignII.SpectralPhysicalDirichlet E₁ d a b Q ∧
+                                              (∀ E ≤ (β / d) ^ 2,
+                                                  CampaignII.SpectralPhysicalDirichlet E d a b Q ↔ E = E₀ ∨ E = E₁) ∧
+                                                |(2 * d + (b - a)) ^ 3 * (E₁ - E₀) - K| ≤ R / (2 * d + (b - a)) ∧
+                                                  K / 2 ≤ (2 * d + (b - a)) ^ 3 * (E₁ - E₀) ∧
+                                                    (2 * d + (b - a)) ^ 3 * (E₁ - E₀) ≤ 3 * K / 2
+'CampaignII.spectral_real_cauchy_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_primitive_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_linear_global_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_solution_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_fundamental_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_basis_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_basis_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_positive_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_impedance_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_oscillator_first_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_scaled_free_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_global_gauge_dirichlet_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_characteristic_phase_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_characteristic_two_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_quantization_gap_fixed_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_dirichlet_nonpositive_energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_two_levels_of_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gap_total_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_cubic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_physical_integral_iff_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_physical_dirichlet_iff_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_physical_cubic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_physical_left_dirichlet_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]

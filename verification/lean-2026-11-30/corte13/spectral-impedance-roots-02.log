@@ -1,0 +1,7 @@
+CampaignII/SpectralImpedanceRoots.lean:158:5: warning: unused variable `hM`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'CampaignII.spectral_nonnegative_square_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_discriminant_root_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_impedance_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_impedance_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_discriminant_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]

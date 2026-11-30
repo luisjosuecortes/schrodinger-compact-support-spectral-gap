@@ -1,0 +1,4 @@
+'CampaignII.spectral_quantization_root_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_quantization_energy_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_quantization_gap_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_quantization_gap_fixed_phase' depends on axioms: [propext, Classical.choice, Quot.sound]

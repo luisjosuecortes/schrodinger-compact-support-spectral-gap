@@ -1,0 +1,2 @@
+'CampaignII.spectral_gauge_shooting_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_shooting_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]

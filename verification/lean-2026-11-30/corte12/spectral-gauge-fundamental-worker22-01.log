@@ -1,0 +1,4 @@
+'CampaignII.spectral_gauge_solution_wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_fundamental_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_fundamental_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_fundamental_realize' depends on axioms: [propext, Classical.choice, Quot.sound]

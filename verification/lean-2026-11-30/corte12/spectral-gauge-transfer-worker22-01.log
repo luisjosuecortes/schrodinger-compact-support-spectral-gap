@@ -1,0 +1,10 @@
+'CampaignII.spectral_global_gauge_dirichlet_iff_piecewise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_piecewise_dirichlet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_global_gauge_dirichlet_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CampaignII.spectral_global_gauge_dirichlet_characteristic (E d a b : ℝ) (Q : ℝ → ℝ) (hd : 0 ≤ d) (hab : a ≤ b)
+  (hL : ∀ (x : ℝ), a - d ≤ x → x ≤ a → Q x = Q a) (hR : ∀ (x : ℝ), b ≤ x → x ≤ b + d → Q x = Q b)
+  (F : CampaignII.SpectralFundamentalOn (fun x => -E) 0 d) (T : CampaignII.SpectralGaugeFundamentalOn Q a b E) :
+  CampaignII.SpectralGaugeDirichlet E d a b Q ↔
+    T.right.value b * F.left.value d ^ 2 + T.left.slope b * F.right.value d ^ 2 +
+        (T.left.value b + T.right.slope b) * F.right.value d * F.left.value d =
+      0

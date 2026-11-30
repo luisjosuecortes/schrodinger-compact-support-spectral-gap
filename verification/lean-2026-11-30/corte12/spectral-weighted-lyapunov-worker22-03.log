@@ -1,0 +1,17 @@
+CampaignII/SpectralWeightedLyapunov.lean:82:5: warning: unused variable `hab`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'CampaignII.spectral_increment_constant_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_kinetic_equality_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_dirichlet_green_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_dirichlet_kinetic_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_dirichlet_green_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_green_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_green_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_dirichlet_weighted_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+CampaignII.spectral_dirichlet_weighted_energy (u p q F W : ℝ → ℝ) (a b B J x₀ : ℝ) (hab : a < b) (hB : 0 ≤ B)
+  (hu : CampaignII.SpectralUniformIncrement u p a b)
+  (hp : CampaignII.SpectralUniformIncrement p (fun x => q x * u x) a b)
+  (hF : CampaignII.SpectralUniformIncrement F (fun x => p x ^ 2) a b)
+  (hbd : ∀ (x : ℝ), a ≤ x → x ≤ b → |u x| ≤ B ∧ |p x| ≤ B ∧ |q x * u x| ≤ B) (ha : u a = 0) (hb : u b = 0)
+  (hx₀ : a ≤ x₀) (hx₁ : x₀ ≤ b) (hnz : u x₀ ≠ 0) (hW : ∀ (x : ℝ), a ≤ x → x ≤ b → 0 ≤ W x ∧ -W x ≤ q x)
+  (hJ : CampaignII.HasSpectralRiemannIntegral (fun x => W x * CampaignII.spectralGreenDiagonal a b x) a b J) : 1 ≤ J

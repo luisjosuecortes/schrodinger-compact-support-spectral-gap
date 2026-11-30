@@ -1,0 +1,6 @@
+'CampaignII.spectral_primitive_lipschitz_uc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_solution_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_solution_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_fundamental_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_fundamental_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_positive_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+'CampaignII.spectral_physical_left_dirichlet_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]

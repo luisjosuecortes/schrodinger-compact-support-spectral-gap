@@ -1,0 +1,28 @@
+import CampaignII.SpectralPhysicalSimplicity
+
+#check CampaignII.SpectralPhysicalIntegralEquations
+#check CampaignII.SpectralPhysicalDirichlet
+#check CampaignII.spectral_physical_cubic_gap
+#print axioms CampaignII.spectral_real_cauchy_limit
+#print axioms CampaignII.spectral_primitive_exists
+#print axioms CampaignII.spectral_linear_global_exists
+#print axioms CampaignII.spectral_gauge_solution_exists
+#print axioms CampaignII.spectral_gauge_fundamental_det
+#print axioms CampaignII.spectral_gauge_basis_positive
+#print axioms CampaignII.spectral_gauge_basis_energy_bound
+#print axioms CampaignII.spectral_gauge_positive_band
+#print axioms CampaignII.spectral_impedance_family
+#print axioms CampaignII.spectral_oscillator_first_half
+#print axioms CampaignII.spectral_scaled_free_basis
+#print axioms CampaignII.spectral_global_gauge_dirichlet_characteristic
+#print axioms CampaignII.spectral_characteristic_phase_iff
+#print axioms CampaignII.spectral_characteristic_two_roots
+#print axioms CampaignII.spectral_quantization_gap_fixed_phase
+#print axioms CampaignII.spectral_gauge_dirichlet_nonpositive_energy_zero
+#print axioms CampaignII.spectral_gauge_two_levels_of_roots
+#print axioms CampaignII.spectral_gap_total_length_bound
+#print axioms CampaignII.spectral_gauge_cubic_gap
+#print axioms CampaignII.spectral_physical_integral_iff_gauge
+#print axioms CampaignII.spectral_physical_dirichlet_iff_gauge
+#print axioms CampaignII.spectral_physical_cubic_gap
+#print axioms CampaignII.spectral_physical_left_dirichlet_proportional

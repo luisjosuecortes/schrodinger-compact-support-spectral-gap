@@ -1,0 +1,5 @@
+'CampaignII.spectral_mixed_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_gauge_to_physical_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_physical_integral_to_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_physical_integral_iff_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_physical_dirichlet_iff_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]

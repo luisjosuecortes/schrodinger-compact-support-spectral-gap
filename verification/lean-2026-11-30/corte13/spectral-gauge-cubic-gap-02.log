@@ -1,0 +1,36 @@
+'CampaignII.spectral_gauge_cubic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CampaignII.spectral_gauge_cubic_gap (Q : ℝ → ℝ) (a b M : ℝ) (hab : a < b) (hM : 0 ≤ M)
+  (hQ : ∀ (x y : ℝ), x ≤ y → |Q y - Q x| ≤ M * (y - x)) (hm : ∀ (x y : ℝ), x ≤ y → Q x ≤ Q y) (hqpos : Q a < Q b)
+  (hL : ∀ x ≤ a, Q x = Q a) (hR : ∀ x ≥ b, Q x = Q b) :
+  let T := CampaignII.spectralGaugeFamily Q a b M ⋯ hM ⋯;
+  ∃ c s β d₀ K R,
+    c 0 = 1 ∧
+      s 0 = 0 ∧
+        CampaignII.SpectralUniformIncrement c (fun x => -s x) 0 8 ∧
+          CampaignII.SpectralUniformIncrement s c 0 8 ∧
+            2 ≤ β ∧
+              β ≤ 6 ∧
+                s β = 0 ∧
+                  (∀ (x : ℝ), 0 < x → x < β → 0 < s x) ∧
+                    0 < d₀ ∧
+                      0 < K ∧
+                        0 ≤ R ∧
+                          0 < (T 0).left.slope b ∧
+                            K =
+                                16 * β ^ 2 *
+                                    CampaignII.spectralDiscriminantRoot ((T 0).left.value b) ((T 0).right.slope b) /
+                                  (T 0).left.slope b ∧
+                              ∀ (d : ℝ),
+                                d₀ ≤ d →
+                                  ∃ E₀ E₁,
+                                    0 < E₀ ∧
+                                      E₀ < E₁ ∧
+                                        E₁ < (β / d) ^ 2 ∧
+                                          CampaignII.SpectralGaugeDirichletNontrivial E₀ d a b Q ∧
+                                            CampaignII.SpectralGaugeDirichletNontrivial E₁ d a b Q ∧
+                                              (∀ E ≤ (β / d) ^ 2,
+                                                  CampaignII.SpectralGaugeDirichletNontrivial E d a b Q ↔
+                                                    E = E₀ ∨ E = E₁) ∧
+                                                |(2 * d + (b - a)) ^ 3 * (E₁ - E₀) - K| ≤ R / (2 * d + (b - a)) ∧
+                                                  K / 2 ≤ (2 * d + (b - a)) ^ 3 * (E₁ - E₀) ∧
+                                                    (2 * d + (b - a)) ^ 3 * (E₁ - E₀) ≤ 3 * K / 2

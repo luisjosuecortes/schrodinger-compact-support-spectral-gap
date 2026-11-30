@@ -1,0 +1,7 @@
+CampaignII/SpectralLinearStability.lean:99:29: warning: unused variable `hab`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'CampaignII.spectral_linear_row_force_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_linear_forced_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_linear_forced_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_linear_homogeneous_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignII.spectral_linear_coefficient_stability' depends on axioms: [propext, Classical.choice, Quot.sound]

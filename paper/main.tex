@@ -1,0 +1,732 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{needspace,etoolbox}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!60!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\pretocmd{\section}{\Needspace{7\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\AtBeginEnvironment{theorem}{\Needspace{9\baselineskip}}
+\AtBeginEnvironment{lemma}{\Needspace{7\baselineskip}}
+\AtBeginEnvironment{proof}{\Needspace{4\baselineskip}}
+\title{The cubic spectral gap for one-dimensional Schr\"odinger operators with compactly supported nonnegative potentials}
+\author{Luis Josu\'e Cort\'es Anzurez}
+\date{30 November 2026}
+\hypersetup{pdftitle={The cubic spectral gap for one-dimensional Schrodinger operators with compactly supported nonnegative potentials},pdfauthor={Luis Josu\'e Cort\'es Anzurez}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the leading asymptotic term of the first Dirichlet
+spectral gap on expanding intervals for every fixed, real, bounded,
+nonnegative, nonzero potential of essential compact support.
+If the zero-energy transfer matrix across a fixed enclosing interval
+has entries \(A_0,B_0,C_0,D_0\), and the two free exterior intervals
+have equal lengths, then \(C_0>0\) and the gap is
+\[
+ \frac{16\pi^2}{L^3}
+ \frac{\sqrt{(A_0-D_0)^2+4}}{C_0}+O(L^{-4}).
+\]
+This proves the compact-support, nonnegative assertion in Remark~10
+of Kerner and T\"aufer. No symmetry or piecewise continuity of the
+potential is required. A continuous primitive of the potential
+reduces the equation to a system with continuous coefficients.
+The determinant-one transfer and its two negative impedance branches
+then identify the first two levels by an exact quantization equation.
+An accompanying Lean~4 development proves the complete quantitative
+gap theorem for actual physical integral equations, including existence,
+nontriviality, real solution proportionality and exclusion of all earlier energies.
+The correspondence with the usual complex \(L^2\) Dirichlet operator
+and the identification of the oscillator's first positive zero with
+\(\pi\) are proved conventionally in this article, not claimed as
+Lean theorems.
+\end{abstract}
+
+\noindent\textbf{Keywords:} spectral gap, Dirichlet Schr\"odinger operator,
+compact support, transfer matrix, Riemann--Stieltjes integral,
+formal verification.
+
+\section{Introduction and main result}
+
+Let \(V\in L^\infty(\R;\R)\) be fixed, nonnegative almost everywhere,
+and not equal to zero as an \(L^\infty\) element. Assume its essential
+support is contained in a fixed interval \([a,b]\), where \(a<b\).
+Set
+\[
+ \ell=b-a,\qquad I_d=(a-d,b+d),\qquad L=2d+\ell,\qquad d>0.
+\]
+On \(L^2(I_d;\C)\) consider the operator
+\[
+ H_d=-\frac{\dd^2}{\dd x^2}+V,\qquad
+ \mathcal D(H_d)=H^2(I_d)\cap H^1_0(I_d).
+\]
+We write \(\lambda_0(d)<\lambda_1(d)\) for its lowest two eigenvalues.
+
+For the real equation \(-u''+Vu=Eu\), write the physical state
+as a column \((u,u')^{\mathsf T}\). Define the central transfer
+matrix by
+\begin{equation}\label{eq:transfer}
+ \binom{u(b)}{u'(b)}
+ =M(E)\binom{u(a)}{u'(a)},\qquad
+ M(E)=\begin{pmatrix}A(E)&B(E)\\ C(E)&D(E)\end{pmatrix}.
+\end{equation}
+Existence and uniqueness of these solutions at the stated regularity
+are part of the proof. A subscript \(0\) denotes evaluation at \(E=0\).
+
+\begin{theorem}\label{thm:main}
+For every potential as above, \(C_0>0\). There exist \(L_*>0\) and
+\(R_*\ge0\), depending only on the fixed potential and enclosure, such that
+for \(L\ge L_*\),
+\begin{equation}\label{eq:main}
+ \left|L^3(\lambda_1(d)-\lambda_0(d))-K_V\right|
+ \le \frac{R_*}{L},\qquad
+ K_V=16\pi^2\frac{\sqrt{(A_0-D_0)^2+4}}{C_0}>0.
+\end{equation}
+In particular,
+\[
+ \lambda_1(d)-\lambda_0(d)=K_V L^{-3}+O(L^{-4}),
+ \qquad
+ \lim_{L\to\infty} L^3(\lambda_1(d)-\lambda_0(d))=K_V .
+\]
+After increasing \(L_*\), the gap lies between
+\(K_V/(2L^3)\) and \(3K_V/(2L^3)\).
+The coefficient is independent of the choice of enclosing interval
+with the same midpoint.
+\end{theorem}
+
+For the boxes \((-L/2,L/2)\) in \cite{kerner-taeufer}, take
+\(a=-R\), \(b=R\), with \(R>0\) sufficiently large.
+Theorem~5 of that paper proves that the gap is \(o(L^{-2})\)
+under a fast-decay condition, in particular for compactly supported
+potentials. Proposition~9 obtains two-sided cubic bounds for
+a centered rectangular barrier. Remark~10 asks for the same
+order for the full class of nonnegative, nonzero bounded potentials
+of compact support. Theorem~\ref{thm:main} establishes this assertion,
+with a strictly positive limiting coefficient and a quantitative remainder.
+The possible extension in that remark to sign-changing potentials
+with positive integral is a different question and is not asserted here.
+The Neumann estimates of \cite{kerner-neumann} and the discrete
+path-graph results of \cite{kerner-yatsyna,hofmann-kerner-pechmann}
+concern different boundary conditions or different operators.
+
+The proof avoids approximation by step potentials and does not use
+differentiability of \(V\). It also avoids a min--max argument to locate
+the first two eigenvalues: the exact characteristic equation rules out
+every earlier energy.
+
+\section{The physical integral equation}\label{sec:integral}
+
+Choose a primitive
+\[
+ Q(x)=\int_a^x V(t)\dd t.
+\]
+The integral here and throughout the classical operator discussion is
+Lebesgue integration, with the usual orientation when \(x<a\).
+The function \(Q\) is globally Lipschitz and nondecreasing, constant
+on each of \((-\infty,a]\) and \([b,\infty)\), and
+\[
+ m=Q(b)-Q(a)=\int_a^b V(t)\dd t>0.
+\]
+Conversely, any globally Lipschitz nondecreasing \(Q\) with these
+constant tails and positive rise is the primitive, up to an additive
+constant, of such a potential. Indeed, Lipschitz functions are
+absolutely continuous on compact intervals, and the absolutely
+continuous fundamental theorem gives \(V=Q'\) almost everywhere.
+Its essential bound is at most the Lipschitz constant.
+
+For a closed interval \(J=[l,r]\), define a physical solution at
+energy \(E\) to be two real functions \(u,p\) on \(J\), with \(p\)
+continuous, satisfying for every \(l\le x\le y\le r\),
+\begin{align}
+ u(y)-u(x)&=\int_x^y p(t)\dd t,\label{eq:physical1}\\
+ p(y)-p(x)&=-E\int_x^y u(t)\dd t+\int_x^y u(t)\dd Q(t).
+ \label{eq:physical2}
+\end{align}
+In \eqref{eq:physical2} the final term is the Riemann--Stieltjes
+integral. In the formal development the two terms on the right
+are represented by one combined tagged sum. For a partition
+\(x=t_0\le\cdots\le t_N=y\) and tags \(\xi_i\in[t_i,t_{i+1}]\),
+that sum is
+\begin{equation}\label{eq:mixedsum}
+ \sum_{i=0}^{N-1}
+ \left[-E u(\xi_i)(t_{i+1}-t_i)
+       +u(\xi_i)\bigl(Q(t_{i+1})-Q(t_i)\bigr)\right].
+\end{equation}
+The integral assertion means convergence to the indicated value
+uniformly over all tagged partitions of sufficiently small mesh.
+
+\begin{lemma}[Continuous primitive transformation]\label{lem:gauge}
+Suppose \(Q\) is Lipschitz on \(J\). Equations
+\eqref{eq:physical1}--\eqref{eq:physical2} are equivalent to the
+continuous first-order system
+\begin{equation}\label{eq:gauge}
+ z=p-Qu,\qquad
+ u'=Qu+z,\qquad z'=-(Q^2+E)u-Qz .
+\end{equation}
+For any prescribed initial physical state \((u(l),p(l))\) at the
+left endpoint, there is a unique solution on \(J\).
+\end{lemma}
+\begin{proof}
+The first integral identity gives \(u\in C^1(J)\), with \(u'=p\).
+The product integration formula with \(u\in C^1\) and Lipschitz \(Q\)
+is
+\[
+ Q(y)u(y)-Q(x)u(x)
+ =\int_x^y Q(t)p(t)\dd t+\int_x^y u(t)\dd Q(t).
+\]
+For completeness, this identity also follows by telescoping the
+product over partitions, using the uniform continuity of \(u,p,Q\)
+and the bounded variation of \(Q\). Subtracting it from
+\eqref{eq:physical2} gives
+\[
+ z(y)-z(x)=\int_x^y[-E u(t)-Q(t)p(t)]\dd t .
+\]
+The integrand is continuous; therefore \(z\in C^1\) and substitution
+of \(p=z+Qu\) gives \eqref{eq:gauge}. Reversing these calculations
+proves the converse.
+
+The system for \(Y=(u,z)^{\mathsf T}\) is \(Y'=\mathcal A_E Y\), where
+\[
+ \mathcal A_E(x)=
+ \begin{pmatrix} Q(x)&1\\ -Q(x)^2-E&-Q(x)\end{pmatrix}.
+\]
+Its coefficients are continuous and bounded on \(J\).
+On a subinterval of length \(h\), with fixed initial vector \(Y_0\), the map
+\[
+ Y\longmapsto Y_0+\int_l^x\mathcal A_E(t)Y(t)\dd t
+\]
+has contraction factor at most
+\(h\sup_J\|\mathcal A_E\|_\infty\) in the componentwise supremum norm.
+Choose the length so that this is at most \(1/2\).
+Successive iterates converge uniformly by completeness, and continuity
+of the integral gives a fixed point. The same estimate gives
+uniqueness. Finitely many adjacent intervals extend the solution
+to \(J\); both components and their derivatives match at their common
+endpoints. The initial modified slope is \(z(l)=p(l)-Q(l)u(l)\),
+so arbitrary physical initial data are covered.
+\end{proof}
+
+The exact integral equivalence is useful for nonsmooth potentials:
+the proof never requires a pointwise derivative of \(Q\) at an
+exceptional point.
+
+\section{Correspondence with the Dirichlet operator}\label{sec:operator}
+
+We establish the conventional analytic identification of the physical
+equation with the usual Hilbert-space operator. This is needed to
+interpret the two energies in the formal integral theorem as the
+first two eigenvalues of \(H_d\).
+
+\begin{lemma}\label{lem:stieltjes}
+For a continuous real or complex \(f\) on \(J\) and the primitive
+\(Q\) of \(V\) defined above,
+\[
+ \int_x^y f(t)\dd Q(t)=\int_x^y f(t)V(t)\dd t .
+\]
+Consequently a physical solution is exactly a pair \(u,p\) with
+\(u\in C^1(J)\), \(p=u'\) absolutely continuous, and
+\(p'=(V-E)u\) almost everywhere.
+\end{lemma}
+\begin{proof}
+For a tagged partition, replace \(Q(t_{i+1})-Q(t_i)\) by
+\(\int_{t_i}^{t_{i+1}}V(t)\dd t\).
+The difference between the resulting sum and the desired integral
+is bounded in modulus by
+\[
+ \omega_f(\delta)\,\|V\|_\infty(y-x),
+\]
+where \(\omega_f(\delta)\) is a modulus of uniform continuity for
+\(f\) and \(\delta\) is the mesh. This tends to zero. The ordinary
+time integral in \eqref{eq:physical2} likewise agrees with its
+Lebesgue version. The absolutely continuous fundamental theorem
+applied to the two integral identities proves the asserted
+differential equations. Conversely, integrating these differential
+equations proves both identities.
+\end{proof}
+
+\begin{proposition}\label{prop:operator}
+The operator \(H_d\) is self-adjoint, has compact resolvent and strictly
+positive eigenvalues. For a real \(E\), it has a nonzero eigenfunction
+at energy \(E\) if and only if there is a real nonzero physical solution
+of \eqref{eq:physical1}--\eqref{eq:physical2} on the closed interval
+with \(u\) not identically zero and
+\[
+ u(a-d)=u(b+d)=0.
+\]
+Every eigenvalue is simple.
+\end{proposition}
+\begin{proof}
+We use the usual one-dimensional Sobolev representatives and the
+Hilbert-space Riesz representation theorem. In one dimension,
+an \(H^1\) function has an absolutely continuous representative,
+whose derivative is its weak derivative. This follows by
+integrating the \(L^2\) weak derivative: the difference of the
+function and the integral primitive has distributional derivative
+zero and is constant almost everywhere. Applying this twice
+gives the \(C^1\) representative for \(H^2\), with absolutely
+continuous first derivative. On a bounded interval,
+\(H^1_0\) is exactly the \(H^1\) class with zero endpoint traces.
+The latter characterization follows from density of smooth
+compactly supported functions and the estimate
+\(\lvert f(x)\rvert^2\le (x-l)\int_l^x |f'|^2\) at a zero left
+trace (and its right-hand counterpart); these estimates permit
+cutoff near the endpoints followed by mollification.
+
+Consider the coercive Hermitian form on \(H^1_0(I_d)\)
+\[
+ q(u,w)=\int_{I_d}\bigl(u'\overline{w'}+(V+1)u\overline w\bigr)\dd x .
+\]
+It defines an equivalent Hilbert norm, because \(V\ge0\) and \(V\)
+is bounded. Given \(f\in L^2\), Riesz representation yields a
+unique \(u\in H^1_0\) with \(q(u,w)=\int f\overline w\) for all
+\(w\in H^1_0\). In distributions,
+\(u''=(V+1)u-f\in L^2\), hence \(u\in H^2\cap H^1_0\).
+Conversely integration by parts shows that this solution operator
+is the inverse of \(H_d+1\) on the specified domain.
+The domain is dense (it contains smooth compactly supported functions),
+and integration by parts gives symmetry of \(H_d\). The surjectivity
+of \(H_d+1\) implies self-adjointness: for
+\(w\in\mathcal D(H_d^*)\) solve
+\((H_d+1)v=(H_d^*+1)w\); then \(w-v\) is orthogonal to the
+range of \(H_d+1\), so \(w=v\in\mathcal D(H_d)\).
+Thus the adjoint has the same domain.
+
+The inverse maps the unit ball of \(L^2\) into a bounded set in
+\(H^1_0\). Its continuous representatives are uniformly bounded
+and equicontinuous, by
+\[
+ |u(x)-u(y)|\le |x-y|^{1/2}\|u'\|_2 .
+\]
+Arzel\`a--Ascoli gives relative compactness in the uniform norm,
+hence in \(L^2\). The inverse is compact, positive and self-adjoint.
+The compact self-adjoint spectral theorem gives a discrete
+eigenvalue sequence for \(H_d\), of finite multiplicities, with no
+finite accumulation point. For a nonzero Dirichlet eigenfunction,
+\[
+ E\int |u|^2=\int (|u'|^2+V|u|^2)>0.
+\]
+Strictness follows because a function with derivative zero and
+zero endpoint traces vanishes. All eigenvalues are therefore positive.
+
+By the Sobolev representatives and Lemma~\ref{lem:stieltjes},
+an eigenfunction gives a physical solution. At real energy,
+its real and imaginary parts satisfy the same equations and
+at least one is nonzero. Conversely a real physical solution
+has \(p'=(V-E)u\in L^2\), so \(u\in H^2\cap H^1_0\) and
+\(H_du=Eu\). Lemma~\ref{lem:gauge} implies that a solution with
+zero left value is uniquely determined by its initial slope.
+A nonzero such solution has nonzero initial slope. Thus the
+real solution space is at most one-dimensional, and a complex
+solution is a complex scalar multiple of a fixed real one.
+Self-adjointness gives simplicity in the spectral multiplicity sense.
+\end{proof}
+
+\section{Transfer at zero and at small energy}\label{sec:transfer}
+
+Let the two central solutions have physical initial states
+\((1,0)\) and \((0,1)\). Write their states at \(b\) as
+the first and second columns of \(M(E)\) in \eqref{eq:transfer}.
+For any two solutions, the physical Wronskian equals the modified
+one:
+\[
+ u_1p_2-p_1u_2=u_1z_2-z_1u_2.
+\]
+The right-hand side is constant by \eqref{eq:gauge}, since the trace
+of \(\mathcal A_E\) is zero. Normalization gives
+\begin{equation}\label{eq:det}
+ A(E)D(E)-B(E)C(E)=1 .
+\end{equation}
+Linearity and uniqueness identify \(M(E)\) as the actual propagation
+for every initial state.
+
+\begin{lemma}\label{lem:positive}
+At zero energy,
+\[
+ A_0\ge1,\qquad B_0\ge\ell,\qquad C_0\ge m>0,\qquad D_0\ge1.
+\]
+All four transfer entries are Lipschitz functions of \(E\) on a
+fixed bounded energy interval. In particular all four are positive
+on \([0,e_*]\) for some \(e_*>0\).
+\end{lemma}
+\begin{proof}
+At \(E=0\), the physical identities are
+\[
+ u(y)-u(x)=\int_x^y p(t)\dd t,\qquad
+ p(y)-p(x)=\int_x^y u(t)\dd Q(t).
+\]
+They preserve the positive quadrant for the two normalized
+initial states. Here is a short-interval proof that uses no
+differentiability of \(Q\). Both \(u,p\) are bounded on the
+central interval, and \(Q\) is Lipschitz. Consequently the
+variation of either component over sufficiently short subintervals
+is at most \(1/2\). If a left state has \(u\ge1,p\ge0\),
+then \(u\) stays nonnegative on such a subinterval;
+monotonicity of \(Q\) makes \(p\) nondecreasing and nonnegative.
+The first identity then makes \(u\) nondecreasing. If instead
+\(u\ge0,p\ge1\), the same argument starts with nonnegativity of \(p\),
+then of \(u\), and finally of the increment of \(p\).
+Finitely many short subintervals propagate both conclusions
+over all of \([a,b]\).
+
+For the first column this gives \(u_1\ge1\), and
+\(p_1(b)=\int_a^b u_1\dd Q\ge m\).
+For the second column \(p_2\ge1\), so
+\(u_2(b)=\int_a^b p_2\dd x\ge\ell\).
+The remaining diagonal bounds follow directly.
+
+For energy dependence use the continuous system of
+Lemma~\ref{lem:gauge}. For \(E,F\) in a fixed bounded interval,
+the coefficient matrices have a common row-sum norm bound \(H\);
+their difference has norm \(|E-F|\).
+On any subinterval of length \(h\) with \(Hh\le1/2\),
+the integral equation bounds the supremum of a homogeneous solution
+by twice its initial norm. For the difference of two solutions,
+the same estimate gives twice the initial difference plus
+\(2h|E-F|\) times the supremum of the reference solution.
+Iterating over a fixed finite subdivision yields a uniform bound
+and a Lipschitz bound in \(E\), because the normalized initial
+states \((u,z)\) are independent of \(E\).
+The physical slope \(p=z+Qu\) inherits this bound.
+Strict positivity at zero now gives a fixed positive interval.
+\end{proof}
+
+For \(0\le E\le e_*\) define
+\begin{equation}\label{eq:impedance}
+ z_\pm(E)=
+ \frac{-(A(E)+D(E))\pm\sqrt{(A(E)-D(E))^2+4}}{2C(E)}.
+\end{equation}
+Here \(z_\pm\) denotes an impedance root, not the modified slope
+in \eqref{eq:gauge}. By \eqref{eq:det},
+\begin{equation}\label{eq:quadratic}
+ C(E)z^2+(A(E)+D(E))z+B(E)
+ =C(E)(z-z_-(E))(z-z_+(E)).
+\end{equation}
+The discriminant is \((A-D)^2+4\), which is strictly positive.
+Both roots are negative because their sum is negative and their
+product is positive. They are strictly ordered \(z_-<z_+<0\).
+On the compact energy interval, \(C\) is bounded below by a
+positive constant; the square-root argument is at least \(4\).
+Lemma~\ref{lem:positive} and elementary difference estimates for
+square roots and quotients give fixed constants \(Z>0\), \(J_*\ge0\)
+such that, for either branch,
+\begin{equation}\label{eq:branchbounds}
+ |z_\pm(E)|\le Z,\qquad
+ |z_\pm(E)-z_\pm(F)|\le J_*|E-F|
+ \quad (E,F\in[0,e_*]).
+\end{equation}
+These constants are fixed before the exterior length tends to infinity.
+
+\section{Exact identification of the first two levels}\label{sec:levels}
+
+For \(E=k^2>0\), propagation along a free interval of length \(d\)
+is given by the normalized free solutions:
+\[
+ F(d,k)=
+ \begin{pmatrix}
+ \cos(kd)&\sin(kd)/k\\
+ -k\sin(kd)&\cos(kd)
+ \end{pmatrix}.
+\]
+The full physical propagation is \(F(d,k)M(k^2)F(d,k)\).
+Values and physical slopes match at the two interfaces; because
+\(Q\) is continuous, the modified slopes match as well.
+The nontrivial Dirichlet condition is equivalent to the vanishing
+of the upper-right entry: start from the left state \((0,1)\)
+and require zero right value. By Proposition~\ref{prop:operator},
+this is exactly the eigenvalue condition.
+
+Writing \(c=\cos(kd)\) and \(s=\sin(kd)\), that entry is
+\begin{equation}\label{eq:char}
+ \mathcal D_d(k)=B(k^2)c^2+
+ C(k^2)(s/k)^2+(A(k^2)+D(k^2))(s/k)c .
+\end{equation}
+For large \(d\), put \(w=\pi/d\) and require \(w^2\le e_*\).
+If \(0<kd\le\pi/2\), then \(c\ge0\), \(s>0\), so
+\(\mathcal D_d(k)>0\). At \(kd=\pi\) the entry is \(B(k^2)>0\).
+In particular the zero of the cosine is not a lost or artificial
+root of a divided equation.
+
+On the remaining interval \(\pi/2<kd<\pi\), divide
+\eqref{eq:char} by \(c^2>0\) and use \eqref{eq:quadratic}.
+The characteristic condition is precisely
+\[
+ \frac{\tan(kd)}{k}=z_-(k^2)
+ \quad\hbox{or}\quad
+ \frac{\tan(kd)}{k}=z_+(k^2).
+\]
+On this quadrant \(\arctan(\tan(kd))=kd-\pi\).
+Thus the two residual functions are
+\begin{equation}\label{eq:phase}
+ f_\pm(k)=d(k-w)-\arctan(kz_\pm(k^2)).
+\end{equation}
+This phase choice is forced by the quadrant, not assumed globally.
+
+\begin{lemma}\label{lem:roots}
+For all sufficiently large \(d\), each residual has exactly one
+zero \(k_\pm\) in \((w/2,w)\). Moreover
+\(0<k_-<k_+<w\), and the only eigenvalues \(E\le w^2\) of \(H_d\)
+are \(k_-^2\) and \(k_+^2\).
+\end{lemma}
+\begin{proof}
+For \(0\le x\le y\le w\), \eqref{eq:branchbounds} gives
+\[
+ |y z_\pm(y^2)-x z_\pm(x^2)|
+ \le (Z+2J_*w^2)(y-x).
+\]
+The arctangent is 1-Lipschitz. When \(d>Z+2J_*w^2\),
+both residuals are strictly increasing on \([0,w]\).
+At \(w/2\) they are negative, since a finite principal arctangent
+is greater than \(-\pi/2\). At \(w\) they are positive, since the
+impedances are negative. The intermediate value theorem gives
+exactly one zero of each. The strict branch order gives
+\(f_-(k)>f_+(k)\) for \(k>0\), hence \(k_-<k_+\).
+
+For \(0<k\le w\), the preceding sign and quadrant argument
+classifies all characteristic zeros: exactly these two, with
+the two boundary phases excluded. Energies \(E\le0\) cannot
+be eigenvalues by Proposition~\ref{prop:operator}.
+Both positive roots give actual nonzero physical solutions by
+propagation and thus eigenfunctions. Since the eigenvalues are
+simple and there are no earlier or intervening levels, the first
+two eigenvalues are exactly \(k_-^2,k_+^2\).
+\end{proof}
+
+\section{Quantitative asymptotics}\label{sec:asymptotics}
+
+Write \(z_\pm^0=z_\pm(0)\) and let
+\(\eta_\pm=k_\pm-w\). At the roots, \eqref{eq:phase} gives
+\[
+ d\eta_\pm=\arctan(k_\pm z_\pm(k_\pm^2)).
+\]
+Since \(k_\pm\le w\), the bound
+\(\lvert\arctan t\rvert\le|t|\) gives
+\begin{equation}\label{eq:eta}
+ |\eta_\pm|\le Z\pi/d^2 .
+\end{equation}
+The elementary estimate
+\(\lvert\arctan t-t\rvert\le |t|^3\)
+follows by integrating the difference between
+\(1/(1+t^2)\) and \(1\). It and \eqref{eq:branchbounds} imply
+\[
+ |d\eta_\pm-k_\pm z_\pm^0|
+ \le (J_*+Z^3)k_\pm^3 .
+\]
+Consequently
+\begin{equation}\label{eq:one-root-error}
+ |d^2\eta_\pm-\pi z_\pm^0|
+ \le \frac{Z^2\pi}{d}+\frac{(J_*+Z^3)\pi^3}{d^2}.
+\end{equation}
+Indeed, multiply the preceding estimate by \(d\) and use
+\(|dk_\pm-\pi|=d|\eta_\pm|\le Z\pi/d\).
+
+Set \(g=k_+^2-k_-^2\) and \(K_0=2\pi^2(z_+^0-z_-^0)\).
+The identity \(k_\pm^2-w^2=2w\eta_\pm+\eta_\pm^2\)
+together with \eqref{eq:eta} and \eqref{eq:one-root-error} gives
+\begin{equation}\label{eq:tail-error}
+ |d^3g-K_0|\le R_1/d+R_2/d^2,\qquad
+ R_1=6 Z^2\pi^2,\quad R_2=4(J_*+Z^3)\pi^4 .
+\end{equation}
+For example, for each sign the error in
+\(d^3(k_\pm^2-w^2)-2\pi^2 z_\pm^0\) is bounded by
+\(3Z^2\pi^2/d+2(J_*+Z^3)\pi^4/d^2\); subtract the two estimates.
+The coefficient is
+\begin{equation}\label{eq:K0}
+ K_0=2\pi^2\frac{\sqrt{(A_0-D_0)^2+4}}{C_0}>0.
+\end{equation}
+
+To convert to the total length \(L=2d+\ell\), take \(d\ge1\) and
+\(d\ge\ell\). For \(x=\ell/d\in[0,1]\), put \(P=(2+x)^3\).
+Then \(8\le P\le27\) and \(P-8\le19x\).
+Using \eqref{eq:tail-error}, \(K_0>0\) and \(L\le3d\), we obtain
+\begin{align*}
+ |L^3g-8K_0|
+ &\le P|d^3g-K_0|+(P-8)K_0\\
+ &\le \frac{27(R_1+R_2)+19\ell K_0}{d}\\
+ &\le \frac{81(R_1+R_2)+57\ell K_0}{L}.
+\end{align*}
+This proves \eqref{eq:main} with
+\[
+ K_V=8K_0,\qquad R_*=81(R_1+R_2)+57\ell K_0.
+\]
+All constants are independent of \(d\).
+Increasing the threshold to ensure \(R_*/L\le K_V/2\)
+proves the two-sided bound of Theorem~\ref{thm:main}.
+
+\section{Enclosure invariance and examples}
+
+The zero-energy free propagation through a length \(t\) is
+\[
+ F_0(t)=\begin{pmatrix}1&t\\0&1\end{pmatrix}.
+\]
+Enlarging the fixed central enclosure symmetrically by \(t\) on
+both sides changes the zero-energy transfer to
+\(F_0(t)M(0)F_0(t)\). Its entries satisfy
+\[
+ A'_0=A_0+tC_0,\quad D'_0=D_0+tC_0,\quad C'_0=C_0 .
+\]
+Thus \(A_0-D_0\) and \(C_0\) do not change. This proves the claimed
+invariance, since any two enclosures with the same midpoint can
+be compared through a common larger enclosure.
+
+More generally, if \([a,b]\) encloses the potential but the boxes
+are centered at a different fixed point \(x_*\), pad the enclosure
+to one symmetric about \(x_*\). If the added left and right
+lengths are \(t_L,t_R\), respectively, then \(C'_0=C_0\) and
+\(A'_0-D'_0=A_0-D_0+(t_R-t_L)C_0\), where
+\(t_R-t_L=2x_*-a-b\). Hence the coefficient for this fixed center is
+\[
+ 16\pi^2\frac{\sqrt{\bigl(A_0-D_0-(a+b-2x_*)C_0\bigr)^2+4}}{C_0}.
+\]
+This is a conventional consequence of the transfer formula.
+
+\paragraph{Centered rectangular barrier.}
+For \(V(x)=v\,\mathbf 1_{[-R,R]}(x)\) with \(v,R>0\), take the
+enclosure \([-R,R]\). Its transfer has
+\[
+ A_0=D_0=\cosh(2R\sqrt v),\qquad
+ C_0=\sqrt v\,\sinh(2R\sqrt v).
+\]
+The coefficient reduces to
+\(32\pi^2/(\sqrt v\,\sinh(2R\sqrt v))\), a positive number.
+
+\paragraph{The excluded zero potential.}
+If \(V=0\), then \(C_0=0\) and the Dirichlet gap is exactly
+\(3\pi^2/L^2\). The positive-rise assumption is essential;
+the result is not uniform as the mass of the barrier tends to zero.
+
+\section{Exact formal statement and verification}\label{sec:formal}
+
+The accompanying Lean development starts from real functions
+on closed intervals, not a finite discretization. Its basic
+increment predicate for \(F,f:[a,b]\to\R\) requires that for every
+\(\varepsilon>0\) there exist \(\delta>0\) such that
+\[
+ |F(y)-F(x)-f(t)(y-x)|\le\varepsilon(y-x)
+ \quad(a\le x\le t\le y\le b,\ y-x<\delta).
+\]
+The ordinary and mixed integrals quantify over all sufficiently
+fine tagged partitions. Real Cauchy completeness is proved from the
+pinned real-number construction; continuous primitives, the Picard
+contraction, global gluing, transfer existence, positivity,
+Lipschitz estimates, root existence and quantitative separation
+are established inside the formal development.
+
+The definition \path{SpectralPhysicalIntegralEquations} consists
+of uniform continuity of \(p\) and the two integral assertions
+\eqref{eq:physical1}--\eqref{eq:physical2} on every subinterval,
+the second interpreted as the combined limit \eqref{eq:mixedsum}.
+The predicate \path{SpectralPhysicalDirichlet} additionally
+requires the two endpoint values to vanish and a nonzero value
+of \(u\) at an actual point of the interval.
+The checked equivalence with the continuous primitive transformation
+holds in both directions and preserves the same \(u,p\).
+The theorem does not assume existence of a gauge solution.
+
+\Needspace{19\baselineskip}
+\begin{theorem}[Exact physical integral formulation]\label{thm:formal}
+Let \(a<b\), and let \(Q:\R\to\R\) be globally \(M\)-Lipschitz
+for some \(M\ge0\), nondecreasing, constant on each exterior
+half-line and with \(Q(a)<Q(b)\).
+There exist normalized actual unit-oscillator functions \(c,s\)
+on \([0,8]\), their first positive sine zero \(\beta\in[2,6]\),
+and fixed \(d_0,K>0\), \(R\ge0\) such that, for every \(d\ge d_0\),
+there exist two physical Dirichlet energies \(0<E_0<E_1<(\beta/d)^2\).
+Among all real \(E\le(\beta/d)^2\), the physical Dirichlet
+predicate holds exactly at \(E_0,E_1\).
+For the constructed zero-energy physical transfer,
+\[
+ C_0>0,\qquad
+ K=16\beta^2\frac{\sqrt{(A_0-D_0)^2+4}}{C_0},
+\]
+and with \(L=2d+b-a\),
+\[
+ |L^3(E_1-E_0)-K|\le R/L,\qquad
+ K/2\le L^3(E_1-E_0)\le3K/2 .
+\]
+Two physical solutions at the same energy with zero left value
+are proportional on the interval if one is nonzero.
+\end{theorem}
+
+This is the statement of the checked main theorem
+\path{CampaignII.spectral_physical_cubic_gap},
+together with the separate checked simplicity theorem
+\path{spectral_physical_left_dirichlet_proportional}.
+The oscillator is constructed from the actual system \(c'=-s\),
+\(s'=c\), \(c(0)=1\), \(s(0)=0\).
+Its first positive zero is proved to exist and to be the first,
+rather than assumed to equal a named library constant.
+Conventionally, uniqueness identifies these functions with cosine
+and sine, so \(\beta=\pi\). The square-root expression in
+Theorem~\ref{thm:formal} uses the unique nonnegative real root.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.64\linewidth}@{}}
+\toprule
+Mathematical step & Lean declaration (namespace \texttt{CampaignII})\\
+\midrule
+Real completeness and primitives &
+\path{spectral_real_cauchy_limit}, \path{spectral_primitive_exists}\\
+Actual ODE existence &
+\path{spectral_linear_global_exists}, \path{spectral_gauge_solution_exists}\\
+Physical transfer and positive band &
+\path{spectral_gauge_fundamental_det}, \path{spectral_gauge_positive_band}\\
+Actual free oscillator and phase &
+\path{spectral_oscillator_first_half}, \path{spectral_characteristic_phase_iff}\\
+Two-root classification and remainder &
+\path{spectral_characteristic_two_roots}, \path{spectral_quantization_gap_fixed_phase}\\
+Nonpositive exclusion and total length &
+\path{spectral_gauge_two_levels_of_roots}, \path{spectral_gap_total_length_bound}\\
+Integral equivalence and main theorem &
+\path{spectral_physical_integral_iff_gauge}, \path{spectral_physical_cubic_gap}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The literal theorem and its proof closure are distributed in the
+repository. The focused axiom audit reports only the standard
+foundational axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}; no additional axiom, admitted proof or numerical
+root certificate is used. The source, pinned Lean/Mathlib
+configuration, proof correspondence, successful logs and independent
+internal mathematical reviews are included for reproducibility.
+
+\Needspace{11\baselineskip}
+\paragraph{Boundary of the formalization.}
+Theorem~\ref{thm:formal} is proved in Lean in the stated literal
+real-function integral framework. The classical Lebesgue
+primitive correspondence, Sobolev representatives and traces,
+complex Hilbert-space operator realization, compact spectral theorem,
+and the equality \(\beta=\pi\) are the conventional bridge in
+Section~\ref{sec:operator} and the discussion above.
+We do not assert that these library-level identifications are
+separately formalized in Lean. They impose no extra restriction
+on the potentials in Theorem~\ref{thm:main}.
+The proof arguments and formal source have undergone internal independent
+mathematical review, not external refereeing.
+Neither comprehensive priority over other literature nor the
+signed-potential extension is claimed.
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

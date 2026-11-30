@@ -1,0 +1,1 @@
+'CampaignII.spectral_gauge_two_levels_of_roots' depends on axioms: [propext, Classical.choice, Quot.sound]

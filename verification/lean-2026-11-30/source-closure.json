@@ -1,0 +1,740 @@
+{
+  "scope": "Exact checked physical integral theorem and simplicity. Source closure frozen from the campaign; not a fresh standalone build.",
+  "lean": "leanprover/lean4:v4.19.0",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "roots": [
+    "CampaignII.SpectralPhysicalSimplicity"
+  ],
+  "modules": {
+    "CampaignII.SpectralArctanPrimitive": {
+      "source": "CampaignII/SpectralArctanPrimitive.lean",
+      "sha256": "ea69d9231ee33dd901a233f2581d17ff035a78006eff79a82894ae74804fd381",
+      "verified_olean_sha256": "88c9af07804b2256fd5dbf57c1a46fa96e4256f0e79f0bb7b9f232141f484313",
+      "imports": [
+        "CampaignII.SpectralRootIVT"
+      ]
+    },
+    "CampaignII.SpectralCharacteristicPhase": {
+      "source": "CampaignII/SpectralCharacteristicPhase.lean",
+      "sha256": "8377620ba447fa372f7cdf4c4c364e21f4dfff2603906a0ce4205f6865c40bc8",
+      "verified_olean_sha256": "36ae072923c86c7867cf3b3a2c7a9476ada8b66a96057c6b81f31302754a3aa4",
+      "imports": [
+        "CampaignII.SpectralScaledFree",
+        "CampaignII.SpectralOscillatorPhase",
+        "CampaignII.SpectralPositiveQuantization",
+        "CampaignII.SpectralImpedanceStability",
+        "CampaignII.SpectralQuantizationRemainder"
+      ]
+    },
+    "CampaignII.SpectralCharacteristicRoots": {
+      "source": "CampaignII/SpectralCharacteristicRoots.lean",
+      "sha256": "abe69f5b58d9d76f2f276d73965884d6ddeaedc1093f45a4b61c58db69ecf676",
+      "verified_olean_sha256": "668ea1416f68baaa04e68ba7c8b3b8c8d398babbbfe1a35f99397209fd4c9fbe",
+      "imports": [
+        "CampaignII.SpectralCharacteristicPhase"
+      ]
+    },
+    "CampaignII.SpectralContinuousODE": {
+      "source": "CampaignII/SpectralContinuousODE.lean",
+      "sha256": "8cb4d0312424185ec7513f6961557f49ac665785a33ab7899b7eb92441a74ecc",
+      "verified_olean_sha256": "649ea61ccbe760be1caded01ba38bcfee015645b63f69337fc9df7ffcbb59776",
+      "imports": [
+        "CampaignII.SpectralTailRiemann"
+      ]
+    },
+    "CampaignII.SpectralDirichletPositiveEnergy": {
+      "source": "CampaignII/SpectralDirichletPositiveEnergy.lean",
+      "sha256": "32c32469f57e6f4b4b0ccff7209aaaee7e04b2a4765708a14de8652f3132706f",
+      "verified_olean_sha256": "69d417d4ff2a45586daff2991ae8192d94fbe9afb6a639b52b59c4179b00d1af",
+      "imports": [
+        "CampaignII.SpectralWeightedLyapunovStrict",
+        "CampaignII.SpectralGaugeStieltjes",
+        "CampaignII.SpectralUniformCalculus"
+      ]
+    },
+    "CampaignII.SpectralEnergyStability": {
+      "source": "CampaignII/SpectralEnergyStability.lean",
+      "sha256": "1b8abf3307d131a7170a92187a25388d2c5b62b3d1cea220104543bfb05d634a",
+      "verified_olean_sha256": "90762e8dbba81f4f6166ba47871453bf62bca69e84719932972d977ad4aef5f6",
+      "imports": [
+        "CampaignII.SpectralIncrementClassical"
+      ]
+    },
+    "CampaignII.SpectralFirstZero": {
+      "source": "CampaignII/SpectralFirstZero.lean",
+      "sha256": "751791e8a9ee407e701694adfa02d14809ea957bcbb4bfaaf6af6f1d4c1b449e",
+      "verified_olean_sha256": "3acb903915c90684bb7d319bb03479a0b9cbe4126a73f038143cbd2b28f5f9a1",
+      "imports": [
+        "CampaignII.SpectralRealCompleteness",
+        "CampaignII.SpectralEnergyStability"
+      ]
+    },
+    "CampaignII.SpectralFundamentalExistence": {
+      "source": "CampaignII/SpectralFundamentalExistence.lean",
+      "sha256": "ea07ec98dc6d05e3d3d92e086b43155de4bc202bcd22db38cf0794f73fe5ce89",
+      "verified_olean_sha256": "fa496e5e1ffd9c893a004ba17df2b11a46f79b994a3550d04879ead69f42aadf",
+      "imports": [
+        "CampaignII.SpectralPicardExistence"
+      ]
+    },
+    "CampaignII.SpectralFundamentalTransfer": {
+      "source": "CampaignII/SpectralFundamentalTransfer.lean",
+      "sha256": "4957998859c26c568091ea50fa20c0c71217ebcde7aed8aff7ecfa847098d9fa",
+      "verified_olean_sha256": "a0e4bbfda8ce19dc7b99e1341fd4d50d98311304d77fabae139957e591a4e825",
+      "imports": [
+        "CampaignII.SpectralWronskianPoincare"
+      ]
+    },
+    "CampaignII.SpectralGapTotalLength": {
+      "source": "CampaignII/SpectralGapTotalLength.lean",
+      "sha256": "51ce7d780cd2adce1e1fc16cd083ddd2327f7f7e2ebc0766b3b821e4cbb6b1c9",
+      "verified_olean_sha256": "5f77f06d4fb40e7988284ca2293ae57480ee6e793c14ac5483c03a06e7aee406",
+      "imports": [
+        "CampaignII.SpectralQuantizationRemainder"
+      ]
+    },
+    "CampaignII.SpectralGaugeCubicGap": {
+      "source": "CampaignII/SpectralGaugeCubicGap.lean",
+      "sha256": "981e12377549f6ac09e6dfef4995b71f78ce26d77cd0552aa3a0b0b6a28f8303",
+      "verified_olean_sha256": "77fb46a2dbca8521dd0ba3d23010e8055d063e49dcf5f7b4799ceaaccdb8edb5",
+      "imports": [
+        "CampaignII.SpectralGaugeTwoLevels",
+        "CampaignII.SpectralGaugePositiveBand",
+        "CampaignII.SpectralCharacteristicRoots",
+        "CampaignII.SpectralGapTotalLength"
+      ]
+    },
+    "CampaignII.SpectralGaugeEnergyStability": {
+      "source": "CampaignII/SpectralGaugeEnergyStability.lean",
+      "sha256": "870588992a1d581ac32d876282065fa8b73c1eee66e071ca2194fa9d19ed613c",
+      "verified_olean_sha256": "fba7e3d8184b76d6d88d336d147f7d1f9d4ac43f44f792adefb97da6c2dee895",
+      "imports": [
+        "CampaignII.SpectralLinearStability",
+        "CampaignII.SpectralGaugeStieltjes"
+      ]
+    },
+    "CampaignII.SpectralGaugeExistence": {
+      "source": "CampaignII/SpectralGaugeExistence.lean",
+      "sha256": "6418f961a0b9406bbb29e2d6ef5dc112d8eae87a67b5447e32db1e3c2b305aae",
+      "verified_olean_sha256": "78a28df3ba94d4e2001ef64d8d662f4da8d22523025664584fd211ded1d8d95d",
+      "imports": [
+        "CampaignII.SpectralPicardExistence",
+        "CampaignII.SpectralGaugePositive"
+      ]
+    },
+    "CampaignII.SpectralGaugeFamilies": {
+      "source": "CampaignII/SpectralGaugeFamilies.lean",
+      "sha256": "a6c3d030c85340400b5c714ed69d464a77d87d499541b3f901d1bf2155be5bad",
+      "verified_olean_sha256": "80b69de4066195fa375e12677073f921406f8e16df0c602684952a3f9e53a0f8",
+      "imports": [
+        "CampaignII.SpectralGaugeExistence",
+        "CampaignII.SpectralGaugeFundamental",
+        "CampaignII.SpectralGaugeEnergyStability"
+      ]
+    },
+    "CampaignII.SpectralGaugeFundamental": {
+      "source": "CampaignII/SpectralGaugeFundamental.lean",
+      "sha256": "4d060c12cb8ce90c1c9e749fa37f31807b5ef956d50bc5398be6087930357ab1",
+      "verified_olean_sha256": "165028582354e1200567fcff91f67b5891a839154345a1b3e1d1e8e4a249bbe0",
+      "imports": [
+        "CampaignII.SpectralGaugeStieltjes",
+        "CampaignII.SpectralGlobalTransfer",
+        "CampaignII.SpectralEnergyStability"
+      ]
+    },
+    "CampaignII.SpectralGaugeGluing": {
+      "source": "CampaignII/SpectralGaugeGluing.lean",
+      "sha256": "187398f5120cf9c6f8393b91e33ade67b2b83814bb280e983f74d78567619691",
+      "verified_olean_sha256": "9d7e5789b0709f7d741f736a3e2ffbd0269ae45614dda4a1c60c7e4cc38e818e",
+      "imports": [
+        "CampaignII.SpectralGaugeFundamental"
+      ]
+    },
+    "CampaignII.SpectralGaugePositive": {
+      "source": "CampaignII/SpectralGaugePositive.lean",
+      "sha256": "7248b7a275ba84384fe96e4985195439cce3943009ce450b14f950d0a0b8e871",
+      "verified_olean_sha256": "5479adaada1b1de0decb792bfb50f1b7cc1f86a19cfc1ef6dde5ec3d51b5dc7d",
+      "imports": [
+        "CampaignII.SpectralGaugeStieltjes"
+      ]
+    },
+    "CampaignII.SpectralGaugePositiveBand": {
+      "source": "CampaignII/SpectralGaugePositiveBand.lean",
+      "sha256": "0291c718b964bb2449a8a425370027a632d014e3e3b2919551418174f8c0df75",
+      "verified_olean_sha256": "78a7769224739f05157c3593f0c4ec395321a1b96b7f260b1308a5d5854a6135",
+      "imports": [
+        "CampaignII.SpectralGaugeFamilies"
+      ]
+    },
+    "CampaignII.SpectralGaugeShootingReduction": {
+      "source": "CampaignII/SpectralGaugeShootingReduction.lean",
+      "sha256": "8aeff839795e30df9454049433445a866e7e5470f34ff9e678fc80d264733221",
+      "verified_olean_sha256": "9acca43a91dd9147bb375b782e95738108038e58a0841c2f86f042e6e582e2d5",
+      "imports": [
+        "CampaignII.SpectralGaugeFamilies",
+        "CampaignII.SpectralGaugeTransferExistence",
+        "CampaignII.SpectralCharacteristicPhase",
+        "CampaignII.SpectralDirichletPositiveEnergy"
+      ]
+    },
+    "CampaignII.SpectralGaugeStieltjes": {
+      "source": "CampaignII/SpectralGaugeStieltjes.lean",
+      "sha256": "3a63293a1e5edd8d27b375b5923db9eadfa568acf0b40e057abb9a62dc2787c0",
+      "verified_olean_sha256": "d695e95186aa149704c7a1b5b76edf1770725a4fa79a9f6cde1552e48990a8a9",
+      "imports": [
+        "CampaignII.SpectralWronskianPoincare"
+      ]
+    },
+    "CampaignII.SpectralGaugeTransfer": {
+      "source": "CampaignII/SpectralGaugeTransfer.lean",
+      "sha256": "867851ad9c6f1c960358ba9df42837aa2188a17e3d256845a39b2db1e707d8e5",
+      "verified_olean_sha256": "2289acffda597d0f1587341fb572e4fcaa6abad8960bb54b0d81679821d6a15b",
+      "imports": [
+        "CampaignII.SpectralGaugeGluing"
+      ]
+    },
+    "CampaignII.SpectralGaugeTransferExistence": {
+      "source": "CampaignII/SpectralGaugeTransferExistence.lean",
+      "sha256": "9a73f073597e92d7d3f77535269299228e447aa682d86e3d2bcd15cb0ab9922a",
+      "verified_olean_sha256": "9a8eed9efdf1d8f678fd50150dc38e479fded07348fcb6709da0fcfe12903845",
+      "imports": [
+        "CampaignII.SpectralGaugeTransfer",
+        "CampaignII.SpectralGaugeExistence",
+        "CampaignII.SpectralFundamentalExistence",
+        "CampaignII.SpectralWeightedLyapunov"
+      ]
+    },
+    "CampaignII.SpectralGaugeTwoLevels": {
+      "source": "CampaignII/SpectralGaugeTwoLevels.lean",
+      "sha256": "af0f98537b5f5e0aa751f28bacaceeccb199ce5a114cea82850c86741dafba37",
+      "verified_olean_sha256": "086d7372cc900ab3410aa357c2ee55a82ce9299631ebbf7e0b73add4d270be31",
+      "imports": [
+        "CampaignII.SpectralGaugeShootingReduction"
+      ]
+    },
+    "CampaignII.SpectralGlobalTransfer": {
+      "source": "CampaignII/SpectralGlobalTransfer.lean",
+      "sha256": "5d3afb58e6aeee368b7d271f4c36f1f23c1fc71f43618da5ef12362d64c35148",
+      "verified_olean_sha256": "88c598e4e30148b47f90518faab3ee9acf1f6e259b6ab6d414b82eae19ab7417",
+      "imports": [
+        "CampaignII.SpectralFundamentalTransfer"
+      ]
+    },
+    "CampaignII.SpectralImpedanceRoots": {
+      "source": "CampaignII/SpectralImpedanceRoots.lean",
+      "sha256": "fa38bb0fc48a39e7b9448a5f60018284513e1d4dcb3ffeea5fda2b4768152c8c",
+      "verified_olean_sha256": "3235b48144a5035d919ba16d7e9df522a384553d3bf3018e9be9e7ef5f813232",
+      "imports": [
+        "CampaignII.SpectralUniformCalculus",
+        "CampaignII.SpectralRootIVT",
+        "CampaignII.SpectralTransferAlgebra"
+      ]
+    },
+    "CampaignII.SpectralImpedanceStability": {
+      "source": "CampaignII/SpectralImpedanceStability.lean",
+      "sha256": "650fb778b08ae806df76338d637a1c903e749aa7f33c794b49c9670ed38c2805",
+      "verified_olean_sha256": "5b5b42ee8953b1fae350c998cd501201da94ffcf459ee54a6b722ee9136ef301",
+      "imports": [
+        "CampaignII.SpectralImpedanceRoots"
+      ]
+    },
+    "CampaignII.SpectralIncrementClassical": {
+      "source": "CampaignII/SpectralIncrementClassical.lean",
+      "sha256": "09a6f3bd4abcde300f879d533c60914dac5143de821eb66cc417757dc6395fe3",
+      "verified_olean_sha256": "ef22437004b7a025016b9478c2078d96e4daece0df456e046d7b5d946325fcde",
+      "imports": [
+        "CampaignII.SpectralContinuousODE"
+      ]
+    },
+    "CampaignII.SpectralLinearStability": {
+      "source": "CampaignII/SpectralLinearStability.lean",
+      "sha256": "42b7169f24ce537fe9a87672e434cc05d1ebb6bcd4eba545bb31f55d6d1b96dc",
+      "verified_olean_sha256": "f7d4eb1f1b2d018f22a33321a3ed2d40a5da353536670484f12970e0e8a03a92",
+      "imports": [
+        "CampaignII.SpectralPicardExistence"
+      ]
+    },
+    "CampaignII.SpectralOscillatorPhase": {
+      "source": "CampaignII/SpectralOscillatorPhase.lean",
+      "sha256": "fe44aa5b09e9409f92cfffaa7c7b274ecb720f80a97150ba0d7a28510d41e757",
+      "verified_olean_sha256": "5d9ac6aaebee4240e25936ecb113267837ee62a427e504ddd56aad894a2e231f",
+      "imports": [
+        "CampaignII.SpectralOscillatorZeros",
+        "CampaignII.SpectralArctanPrimitive"
+      ]
+    },
+    "CampaignII.SpectralOscillatorZeros": {
+      "source": "CampaignII/SpectralOscillatorZeros.lean",
+      "sha256": "86184906ed526f5955c20ea9a0edebd9b28bedac75925a88fa56f3849e74ab3a",
+      "verified_olean_sha256": "ff47f9e33751e554744a6baf152b599907b28fe59601b6ee65ca84d98a3110e7",
+      "imports": [
+        "CampaignII.SpectralFirstZero",
+        "CampaignII.SpectralFundamentalTransfer",
+        "CampaignII.SpectralUniformCalculus"
+      ]
+    },
+    "CampaignII.SpectralPhysicalCubicGap": {
+      "source": "CampaignII/SpectralPhysicalCubicGap.lean",
+      "sha256": "ea3c3728026742b22a02cf1ec940e1476452fde67d593dfe3cd97afbd922795d",
+      "verified_olean_sha256": "c3452dc3413e149d6d58bc720fa4c61bc9da3b641f088b02b33f1662d884d6d5",
+      "imports": [
+        "CampaignII.SpectralPhysicalIntegral"
+      ]
+    },
+    "CampaignII.SpectralPhysicalIntegral": {
+      "source": "CampaignII/SpectralPhysicalIntegral.lean",
+      "sha256": "62edb6eeb41339802cb154cb9a6b4f3b1d42b3b334956b231faf01711089e05b",
+      "verified_olean_sha256": "357833f0d48cd1aa451b5a220a117562a6eed1888de6f183cc14426273b517b4",
+      "imports": [
+        "CampaignII.SpectralGaugeCubicGap"
+      ]
+    },
+    "CampaignII.SpectralPhysicalSimplicity": {
+      "source": "CampaignII/SpectralPhysicalSimplicity.lean",
+      "sha256": "11781592ad8c7bab10da4f39c782720bf8f954e057efbe490ff2eea2a2dfa796",
+      "verified_olean_sha256": "d49e37245a75a8072a74f29ab9a0f89c195384fa0d060a1f9f703556b47c5db3",
+      "imports": [
+        "CampaignII.SpectralPhysicalCubicGap"
+      ]
+    },
+    "CampaignII.SpectralPicardExistence": {
+      "source": "CampaignII/SpectralPicardExistence.lean",
+      "sha256": "5b5e7746819e82a83e5eba2909e01bd129d658ee82a78cb96d73c8ce56b4ce05",
+      "verified_olean_sha256": "8d21e755c586cf402224952d8d05c26a879713fd15980938ef64b8483e568029",
+      "imports": [
+        "CampaignII.SpectralPicardStep",
+        "CampaignII.SpectralStateExtension"
+      ]
+    },
+    "CampaignII.SpectralPicardStep": {
+      "source": "CampaignII/SpectralPicardStep.lean",
+      "sha256": "2d4c567e29cc628c891a1d7c791ffe3fde31965fad5efe7538e845d61933de4e",
+      "verified_olean_sha256": "70a8167606aac850bcf273d67bfedecad6b34727df5d976b43878a21f34e718a",
+      "imports": [
+        "CampaignII.SpectralUniformCalculus"
+      ]
+    },
+    "CampaignII.SpectralPositiveQuantization": {
+      "source": "CampaignII/SpectralPositiveQuantization.lean",
+      "sha256": "5b37f50580893b7238dc296a7791b252bc50de5b0797ab2dc56e9963c6d2ab29",
+      "verified_olean_sha256": "8254bdbe10f80a273765813a02573ca6f8eccc9414c94b06b70989f1518dca4f",
+      "imports": [
+        "CampaignII.SpectralArctanPrimitive"
+      ]
+    },
+    "CampaignII.SpectralPrimitiveExistence": {
+      "source": "CampaignII/SpectralPrimitiveExistence.lean",
+      "sha256": "128ce1e73704bce9d9d3991465c2e12c415ce63dc3c2ff0acc06ad9f3c3fd63b",
+      "verified_olean_sha256": "7cba5834cd4b1fbf4c2545ed605466e00a10ce5da0326ac98b1d691922fe4411",
+      "imports": [
+        "CampaignII.SpectralIncrementClassical",
+        "CampaignII.SpectralRealCompleteness"
+      ]
+    },
+    "CampaignII.SpectralQuantizationRemainder": {
+      "source": "CampaignII/SpectralQuantizationRemainder.lean",
+      "sha256": "3b3263004b4afd0ccf9f244bdfc70bdfe63129c6f58887c9cc2d5d6315f720e0",
+      "verified_olean_sha256": "1325cb08678cf4b127bed0a3840c67fc486faf4c5426773b42ba1636df9670e2",
+      "imports": [
+        "CampaignII.SpectralPositiveQuantization"
+      ]
+    },
+    "CampaignII.SpectralRealCompleteness": {
+      "source": "CampaignII/SpectralRealCompleteness.lean",
+      "sha256": "761506a7df2db16636d5afb19df13ef8b471caef5abb078f514ee2529e36791a",
+      "verified_olean_sha256": "367f3297294f8a44ae0172cf7bd9e0391d4483498360cd89ea3bd3fb67123391",
+      "imports": [
+        "CampaignII.SpectralTailRiemann"
+      ]
+    },
+    "CampaignII.SpectralRobinBudget": {
+      "source": "CampaignII/SpectralRobinBudget.lean",
+      "sha256": "e3d51a902a625dc3515ab16e095d9ba76bf709b8826b7b26dd4af10aeb83c1ac",
+      "verified_olean_sha256": "a06e233391dd463a77314cebba90836edc875657b7e0fb76707fdf128aca76d4",
+      "imports": [
+        "CampaignII.SpectralContinuousODE"
+      ]
+    },
+    "CampaignII.SpectralRootIVT": {
+      "source": "CampaignII/SpectralRootIVT.lean",
+      "sha256": "4fa99cc23ae2969fecdfc632c363a50a050e618d775c77624eefd88c4fc70a06",
+      "verified_olean_sha256": "66df83e1dc8fc2d139a23fcb82fbc9e4a5e1fbcde11880aa03e847112d61bc8c",
+      "imports": [
+        "CampaignII.SpectralPrimitiveExistence",
+        "CampaignII.SpectralWronskianPoincare"
+      ]
+    },
+    "CampaignII.SpectralScaledFree": {
+      "source": "CampaignII/SpectralScaledFree.lean",
+      "sha256": "737cab0d59b9b5df0953a5ab7e10c651a359362e2655f375dc956b898c6acaa7",
+      "verified_olean_sha256": "87f2e8091e6c60d8a51fe523340c5bead1451d62162802ce5a5a0db36ccbc66c",
+      "imports": [
+        "CampaignII.SpectralFundamentalExistence"
+      ]
+    },
+    "CampaignII.SpectralStateExtension": {
+      "source": "CampaignII/SpectralStateExtension.lean",
+      "sha256": "8127b6f894def38f260b7eee6665f96db844c928663c6694ac37dae595043569",
+      "verified_olean_sha256": "c4bc44d007b829b2596e9bab63950b9d4bbcfeb594e20508e557bba6726c2116",
+      "imports": [
+        "CampaignII.SpectralGlobalTransfer"
+      ]
+    },
+    "CampaignII.SpectralTailRiemann": {
+      "source": "CampaignII/SpectralTailRiemann.lean",
+      "sha256": "46ded2fca3fd5cf460e076c915da874c08169b51e4f4fe6d9730107c3440cd38",
+      "verified_olean_sha256": "10d4ba3f277d7b7f610f5cb010fa8712c749610fcccc6ea73ec93e1a3ab33dd3",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    "CampaignII.SpectralTransferAlgebra": {
+      "source": "CampaignII/SpectralTransferAlgebra.lean",
+      "sha256": "fab345a78ca70dc7a957fdd987fbf5345670db7a1f84bfeea4430dea270cc159",
+      "verified_olean_sha256": "3ed3240e5c90d4f61ad9c884f64b7d1a0dc165c8fcb460ffcd06f459fc24a536",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    "CampaignII.SpectralUniformCalculus": {
+      "source": "CampaignII/SpectralUniformCalculus.lean",
+      "sha256": "ed10fe0243ccafc2b3169b2606426198ead7ab523336aace4a6e2ee1c60815fd",
+      "verified_olean_sha256": "11c79c205a5e7f40d423b439a69d177d046860c1f7e8d43c144062cbe9d03222",
+      "imports": [
+        "CampaignII.SpectralPrimitiveExistence",
+        "CampaignII.SpectralEnergyStability"
+      ]
+    },
+    "CampaignII.SpectralWeightedLyapunov": {
+      "source": "CampaignII/SpectralWeightedLyapunov.lean",
+      "sha256": "dddd0a06ab4350adcf82750cbcd9de824d722ed307bd4022d864421bed2af6c2",
+      "verified_olean_sha256": "6a9a5803de25b21698d17bf4e29f0e47f7de9239441b6d86458a24f90c7456ce",
+      "imports": [
+        "CampaignII.SpectralWronskianPoincare"
+      ]
+    },
+    "CampaignII.SpectralWeightedLyapunovStrict": {
+      "source": "CampaignII/SpectralWeightedLyapunovStrict.lean",
+      "sha256": "4bb0f97ef8ee2f233c9041083ad755ee823f0aafbaebacd80c44b125f27ace57",
+      "verified_olean_sha256": "a7d8543bb2752ce18168ccb4b9523f38d8ba679cc830b3315200bc3849077038",
+      "imports": [
+        "CampaignII.SpectralWeightedLyapunov"
+      ]
+    },
+    "CampaignII.SpectralWronskianPoincare": {
+      "source": "CampaignII/SpectralWronskianPoincare.lean",
+      "sha256": "d25ed697ae74907a10b2f1ec85bcfa20c57817388b547749777c3f263626a1cf",
+      "verified_olean_sha256": "80a91b6dbb6efa8e2c543942266c7420372b4301bac686f94cca698054120bb1",
+      "imports": [
+        "CampaignII.SpectralIncrementClassical",
+        "CampaignII.SpectralRobinBudget"
+      ]
+    }
+  },
+  "direct_external_imports": [
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring"
+  ],
+  "configuration_sha256": {
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "f0560c9bd50ab966b916384ac9b089d48964e051e26ca1043d29ede13e958a11",
+    "lake-manifest.json": "63abc7f55cdb1e0eb0a21b3bc0343542dd26d9e66ab91bc3261f314b631cca44"
+  },
+  "historical_successful_exits": [
+    "verification/lean-2026-11-30/corte12/spectral-arctan-primitive-worker19-02.exit",
+    "verification/lean-2026-11-30/corte12/spectral-characteristic-roots-worker21-03.exit",
+    "verification/lean-2026-11-30/corte12/spectral-dirichlet-positive-energy-worker22-01.exit",
+    "verification/lean-2026-11-30/corte12/spectral-energy-stability-worker21-01.exit",
+    "verification/lean-2026-11-30/corte12/spectral-first-zero-worker21-02.exit",
+    "verification/lean-2026-11-30/corte12/spectral-gauge-existence-worker24-01.exit",
+    "verification/lean-2026-11-30/corte12/spectral-gauge-families-worker24-03.exit",
+    "verification/lean-2026-11-30/corte12/spectral-gauge-fundamental-worker22-01.exit",
+    "verification/lean-2026-11-30/corte12/spectral-gauge-gluing-worker22-02.exit",
+    "verification/lean-2026-11-30/corte12/spectral-gauge-positive-worker24-01.exit",
+    "verification/lean-2026-11-30/corte12/spectral-gauge-stieltjes-worker24-03.exit",
+    "verification/lean-2026-11-30/corte12/spectral-gauge-transfer-existence-worker22-01.exit",
+    "verification/lean-2026-11-30/corte12/spectral-gauge-transfer-worker22-01.exit",
+    "verification/lean-2026-11-30/corte12/spectral-nodal-wronskian-test-03.exit",
+    "verification/lean-2026-11-30/corte12/spectral-oscillator-phase-chart-worker21-02.exit",
+    "verification/lean-2026-11-30/corte12/spectral-oscillator-phase-worker21-02.exit",
+    "verification/lean-2026-11-30/corte12/spectral-oscillator-zeros-worker21-02.exit",
+    "verification/lean-2026-11-30/corte12/spectral-positive-quantization-worker19-02.exit",
+    "verification/lean-2026-11-30/corte12/spectral-primitive-existence-worker20-02.exit",
+    "verification/lean-2026-11-30/corte12/spectral-quantization-remainder-worker19-02.exit",
+    "verification/lean-2026-11-30/corte12/spectral-real-completeness-worker20-01.exit",
+    "verification/lean-2026-11-30/corte12/spectral-root-ivt-worker19-02.exit",
+    "verification/lean-2026-11-30/corte12/spectral-state-extension-worker20-01.exit",
+    "verification/lean-2026-11-30/corte12/spectral-weighted-lyapunov-strict-worker22-02.exit",
+    "verification/lean-2026-11-30/corte12/spectral-weighted-lyapunov-worker22-03.exit",
+    "verification/lean-2026-11-30/corte12/spectral-zero-energy-positive-01.exit",
+    "verification/lean-2026-11-30/corte13/spectral-characteristic-phase-02.exit",
+    "verification/lean-2026-11-30/corte13/spectral-fundamental-existence-02.exit",
+    "verification/lean-2026-11-30/corte13/spectral-fundamental-transfer-02.exit",
+    "verification/lean-2026-11-30/corte13/spectral-gap-total-length-02.exit",
+    "verification/lean-2026-11-30/corte13/spectral-gauge-cubic-gap-02.exit",
+    "verification/lean-2026-11-30/corte13/spectral-gauge-energy-stability-worker20-02.exit",
+    "verification/lean-2026-11-30/corte13/spectral-gauge-positive-band-worker20-01.exit",
+    "verification/lean-2026-11-30/corte13/spectral-gauge-shooting-reduction-01.exit",
+    "verification/lean-2026-11-30/corte13/spectral-gauge-two-levels-01.exit",
+    "verification/lean-2026-11-30/corte13/spectral-global-transfer-02.exit",
+    "verification/lean-2026-11-30/corte13/spectral-impedance-roots-02.exit",
+    "verification/lean-2026-11-30/corte13/spectral-impedance-stability-01.exit",
+    "verification/lean-2026-11-30/corte13/spectral-linear-stability-worker20-02.exit",
+    "verification/lean-2026-11-30/corte13/spectral-physical-cubic-gap-01.exit",
+    "verification/lean-2026-11-30/corte13/spectral-physical-integral-02.exit",
+    "verification/lean-2026-11-30/corte13/spectral-physical-simplicity-01.exit",
+    "verification/lean-2026-11-30/corte13/spectral-picard-existence-01.exit",
+    "verification/lean-2026-11-30/corte13/spectral-picard-step-02.exit",
+    "verification/lean-2026-11-30/corte13/spectral-scaled-free-01.exit",
+    "verification/lean-2026-11-30/corte13/spectral-uniform-calculus-02.exit"
+  ],
+  "integrated_audit": {
+    "CampaignII.spectral_real_cauchy_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_primitive_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_linear_global_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_gauge_solution_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_gauge_fundamental_det": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_gauge_basis_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_gauge_basis_energy_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_gauge_positive_band": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_impedance_family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_oscillator_first_half": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_scaled_free_basis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_global_gauge_dirichlet_characteristic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_characteristic_phase_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_characteristic_two_roots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_quantization_gap_fixed_phase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_gauge_dirichlet_nonpositive_energy_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_gauge_two_levels_of_roots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_gap_total_length_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_gauge_cubic_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_physical_integral_iff_gauge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_physical_dirichlet_iff_gauge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_physical_cubic_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CampaignII.spectral_physical_left_dirichlet_proportional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "packaged_cached_check": {
+    "scope": "New independent entry points checked with byte-matched pinned campaign dependency objects; no clean standalone rebuild.",
+    "root_exit": 0,
+    "audit_exit": 0,
+    "axioms": {
+      "CampaignII.spectral_real_cauchy_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_primitive_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_linear_global_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_gauge_solution_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_gauge_fundamental_det": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_gauge_basis_positive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_gauge_basis_energy_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_gauge_positive_band": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_impedance_family": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_oscillator_first_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_scaled_free_basis": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_global_gauge_dirichlet_characteristic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_characteristic_phase_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_characteristic_two_roots": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_quantization_gap_fixed_phase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_gauge_dirichlet_nonpositive_energy_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_gauge_two_levels_of_roots": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_gap_total_length_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_gauge_cubic_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_physical_integral_iff_gauge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_physical_dirichlet_iff_gauge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_physical_cubic_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CampaignII.spectral_physical_left_dirichlet_proportional": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}
